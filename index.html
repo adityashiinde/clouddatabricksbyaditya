@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cloud Data Engineering Academy — AWS · Azure · Databricks</title>
+<meta name="description" content="A premium interactive learning platform for Data Engineers: AWS, Azure and Databricks from fundamentals to production." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>" />
+<link rel="stylesheet" href="css/main.css" />
+<link rel="stylesheet" href="css/components.css" />
+<link rel="stylesheet" href="css/animations.css" />
+<link rel="stylesheet" href="css/simulations.css" />
+</head>
+<body>
+
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-glow bg-glow--1" aria-hidden="true"></div>
+<div class="bg-glow bg-glow--2" aria-hidden="true"></div>
+<div class="bg-glow bg-glow--3" aria-hidden="true"></div>
+
+<header class="topbar" id="topbar">
+  <div class="topbar__inner">
+    <a href="#/" class="brand">
+      <span class="brand__mark">⚡</span>
+      <span class="brand__text">Cloud<strong>DE</strong> Academy</span>
+    </a>
+
+    <nav class="mainnav" id="mainnav" aria-label="Primary">
+      <button class="mainnav__link" data-route="/">Dashboard</button>
+      <button class="mainnav__link" data-route="/roadmap">Roadmap</button>
+
+      <div class="mainnav__dropdown" data-menu="aws">
+        <button class="mainnav__link mainnav__link--caret" data-route="/aws">AWS</button>
+        <div class="mainnav__panel"></div>
+      </div>
+
+      <div class="mainnav__dropdown" data-menu="azure">
+        <button class="mainnav__link mainnav__link--caret" data-route="/azure">Azure</button>
+        <div class="mainnav__panel"></div>
+      </div>
+
+      <div class="mainnav__dropdown" data-menu="databricks">
+        <button class="mainnav__link mainnav__link--caret" data-route="/databricks">Databricks</button>
+        <div class="mainnav__panel"></div>
+      </div>
+
+      <button class="mainnav__link" data-route="/spark">PySpark</button>
+      <button class="mainnav__link" data-route="/delta">Delta Lake</button>
+      <button class="mainnav__link" data-route="/architecture">Architecture</button>
+      <button class="mainnav__link" data-route="/labs">Labs</button>
+      <button class="mainnav__link" data-route="/projects">Projects</button>
+      <button class="mainnav__link" data-route="/interview">Interview</button>
+      <button class="mainnav__link" data-route="/progress">Progress</button>
+    </nav>
+
+    <div class="topbar__actions">
+      <button class="searchbtn" id="searchOpenBtn" aria-label="Search">
+        <span class="searchbtn__icon">⌕</span>
+        <span class="searchbtn__label">Search…</span>
+        <span class="searchbtn__kbd">Ctrl K</span>
+      </button>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Menu">☰</button>
+    </div>
+  </div>
+  <div class="mainnav mainnav--mobile" id="mainnavMobile" aria-label="Primary mobile"></div>
+</header>
+
+<main id="view" class="view"></main>
+
+<footer class="sitefooter">
+  <div class="sitefooter__inner">
+    <span>Cloud Data Engineering Academy — an independent learning tool. Not affiliated with, endorsed by, or sponsored by Amazon Web Services, Microsoft, or Databricks.</span>
+    <span>All trademarks belong to their respective owners.</span>
+  </div>
+</footer>
+
+<div class="searchmodal" id="searchModal" hidden>
+  <div class="searchmodal__backdrop" id="searchBackdrop"></div>
+  <div class="searchmodal__panel">
+    <div class="searchmodal__inputrow">
+      <span class="searchmodal__icon">⌕</span>
+      <input id="searchInput" class="searchmodal__input" type="text" placeholder="Search AWS, Azure, Databricks, Spark concepts…" autocomplete="off" />
+      <kbd class="searchmodal__esc">Esc</kbd>
+    </div>
+    <div class="searchmodal__filters" id="searchFilters"></div>
+    <div class="searchmodal__results" id="searchResults"></div>
+  </div>
+</div>
+
+<template id="tmpl-toast"><div class="toast"></div></template>
+
+<script src="js/platformLinks.js"></script>
+<script src="js/progress.js"></script>
+<script src="js/render.js"></script>
+<script src="js/architecture.js"></script>
+<script src="js/search.js"></script>
+
+<script src="js/sims/pipelineEngine.js"></script>
+<script src="js/sims/s3Sim.js"></script>
+<script src="js/sims/glueSim.js"></script>
+<script src="js/sims/athenaSim.js"></script>
+<script src="js/sims/adfSim.js"></script>
+<script src="js/sims/databricksWorkspaceSim.js"></script>
+<script src="js/sims/sparkUiSim.js"></script>
+<script src="js/sims/deltaLogSim.js"></script>
+<script src="js/sims/unityCatalogSim.js"></script>
+<script src="js/sims/followAlong.js"></script>
+
+<script src="js/data/roadmap.js"></script>
+<script src="js/data/cloudFundamentals.js"></script>
+<script src="js/data/aws.js"></script>
+<script src="js/data/azure.js"></script>
+<script src="js/data/databricks.js"></script>
+<script src="js/data/spark.js"></script>
+<script src="js/data/pyspark.js"></script>
+<script src="js/data/delta.js"></script>
+<script src="js/data/security.js"></script>
+<script src="js/data/monitoring.js"></script>
+<script src="js/data/cost.js"></script>
+<script src="js/data/production.js"></script>
+<script src="js/data/labs.js"></script>
+<script src="js/data/projects.js"></script>
+<script src="js/data/interview.js"></script>
+<script src="js/data/comparison.js"></script>
+
+<script src="js/pages.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

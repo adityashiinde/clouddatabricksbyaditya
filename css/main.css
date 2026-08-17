@@ -1,0 +1,152 @@
+/* =========================================================
+   Cloud Data Engineering Academy — Design Tokens & Layout
+   ========================================================= */
+
+:root {
+  /* base surfaces */
+  --bg-0: #060911;
+  --bg-1: #0a0e1a;
+  --bg-2: #0e1424;
+  --bg-3: #131a2e;
+  --surface: rgba(255, 255, 255, 0.04);
+  --surface-strong: rgba(255, 255, 255, 0.07);
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  /* text */
+  --text-0: #f3f6fc;
+  --text-1: #c4cce0;
+  --text-2: #8891ab;
+  --text-3: #5c6584;
+
+  /* brand-neutral accents (global chrome) */
+  --accent: #5eead4;
+  --accent-2: #8b7cf6;
+  --accent-glow: rgba(94, 234, 212, 0.35);
+
+  /* provider accents — used ONLY within their own domain context */
+  --aws: #ff9900;
+  --aws-dim: rgba(255, 153, 0, 0.14);
+  --azure: #2f9df4;
+  --azure-dim: rgba(47, 157, 244, 0.14);
+  --databricks: #ff3621;
+  --databricks-dim: rgba(255, 54, 33, 0.14);
+
+  /* status */
+  --ok: #34d399;
+  --warn: #fbbf24;
+  --err: #f87171;
+
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 20px;
+
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "Cascadia Code", "Consolas", "SFMono-Regular", Menlo, Monaco, monospace;
+
+  --shadow-lg: 0 24px 64px -20px rgba(0, 0, 0, 0.6);
+  --shadow-md: 0 12px 32px -12px rgba(0, 0, 0, 0.5);
+  --shadow-sm: 0 4px 14px -6px rgba(0, 0, 0, 0.4);
+
+  --maxw: 1280px;
+  --topbar-h: 68px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-0);
+  color: var(--text-1);
+  font-family: var(--font);
+  min-height: 100vh;
+}
+
+body {
+  position: relative;
+  overflow-x: hidden;
+  line-height: 1.55;
+}
+
+h1, h2, h3, h4, h5 { color: var(--text-0); margin: 0 0 0.5em; font-weight: 700; letter-spacing: -0.02em; }
+h1 { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.08; }
+h2 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); }
+h3 { font-size: 1.3rem; }
+h4 { font-size: 1.05rem; }
+p { margin: 0 0 1em; color: var(--text-1); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+small, .muted { color: var(--text-2); }
+strong { color: var(--text-0); }
+ul, ol { color: var(--text-1); padding-left: 1.3em; }
+li { margin-bottom: 0.4em; }
+code { font-family: var(--font-mono); }
+
+::selection { background: var(--accent-glow); color: var(--text-0); }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-3); }
+
+/* ---------- background fx ---------- */
+.bg-grid {
+  position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
+}
+.bg-glow {
+  position: fixed; z-index: -3; border-radius: 50%;
+  filter: blur(90px); pointer-events: none; opacity: 0.55;
+}
+.bg-glow--1 { width: 560px; height: 560px; top: -220px; left: -160px; background: radial-gradient(circle, var(--accent-2), transparent 70%); }
+.bg-glow--2 { width: 640px; height: 640px; top: 10%; right: -260px; background: radial-gradient(circle, var(--accent), transparent 70%); opacity: 0.25; }
+.bg-glow--3 { width: 500px; height: 500px; bottom: -240px; left: 30%; background: radial-gradient(circle, var(--databricks), transparent 72%); opacity: 0.14; }
+
+/* ---------- layout ---------- */
+.view { min-height: calc(100vh - var(--topbar-h) - 80px); padding-top: var(--topbar-h); }
+.container { max-width: var(--maxw); margin: 0 auto; padding: 0 28px; }
+.section { padding: 64px 0; }
+.section--tight { padding: 32px 0; }
+.grid { display: grid; gap: 20px; }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+.flex { display: flex; }
+.flex-col { display: flex; flex-direction: column; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+.gap-8 { gap: 8px; } .gap-12 { gap: 12px; } .gap-16 { gap: 16px; } .gap-24 { gap: 24px; }
+.wrap { flex-wrap: wrap; }
+
+@media (max-width: 980px) {
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .container { padding: 0 18px; }
+  .section { padding: 40px 0; }
+}
+
+/* ---------- eyebrow / kicker ---------- */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 14px;
+}
+.eyebrow::before { content: ""; width: 18px; height: 2px; background: var(--accent); display: inline-block; border-radius: 2px; }
+
+/* ---------- domain accent context ---------- */
+.ctx-aws { --ctx: var(--aws); --ctx-dim: var(--aws-dim); }
+.ctx-azure { --ctx: var(--azure); --ctx-dim: var(--azure-dim); }
+.ctx-databricks { --ctx: var(--databricks); --ctx-dim: var(--databricks-dim); }
+.ctx-neutral { --ctx: var(--accent); --ctx-dim: var(--accent-glow); }
+
+.text-ctx { color: var(--ctx, var(--accent)); }
+.bg-ctx-dim { background: var(--ctx-dim, var(--accent-glow)); }
